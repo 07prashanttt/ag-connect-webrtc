@@ -1,389 +1,506 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#075e54">
-<title>AG Connect</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#e9edef;color:#111;
-  height:100dvh;overflow:hidden;
-}
-button,input{font:inherit}
-button{cursor:pointer;border:0}
-.hidden{display:none!important}
-
-/* LOGIN */
-#login{
- height:100dvh;background:#075e54;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- padding:25px;
-}
-.login-card{
- width:100%;max-width:390px;
- background:white;border-radius:22px;
- padding:30px 23px;text-align:center;
- box-shadow:0 15px 40px #003b3540;
-}
-.logo{
- width:100px;height:100px;object-fit:contain;
- margin:0 auto 12px;
-}
-.brand{font-size:27px;font-weight:800;color:#075e54}
-.tagline{font-size:13px;color:#777;margin:9px 0 28px}
-.login-title{font-size:21px;margin-bottom:9px}
-.login-info{font-size:13px;color:#777;margin-bottom:23px}
-.phone-row{
- display:flex;border-bottom:2px solid #128c7e;
- margin-bottom:20px;padding:10px 0;gap:9px;
-}
-.phone-row span{font-weight:bold;color:#075e54}
-.phone-row input{
- border:0;outline:0;width:100%;font-size:16px;
-}
-.primary{
- background:#128c7e;color:white;
- border-radius:9px;padding:14px;width:100%;
- font-weight:bold;
-}
-.secondary{
- background:#e8f5f2;color:#075e54;
- border-radius:9px;padding:13px;width:100%;
- margin-top:12px;
-}
-.otp-input{
- width:100%;padding:14px;border:1px solid #ccc;
- border-radius:9px;margin-bottom:15px;font-size:18px;
- letter-spacing:5px;text-align:center;
-}
-#status{font-size:12px;margin-top:14px;color:#d9534f}
-#recaptcha-container{margin:10px auto}
-
-/* MAIN APP */
-#app{height:100dvh;display:flex;flex-direction:column;background:#efeae2}
-.header{
- height:65px;background:#075e54;color:white;
- display:flex;align-items:center;padding:0 15px;
- gap:12px;flex-shrink:0;
-}
-.header img{width:42px;height:42px;object-fit:contain;background:white;border-radius:50%}
-.header-title{flex:1}
-.header-title strong{font-size:18px}
-.header-title small{display:block;font-size:11px;opacity:.8;margin-top:3px}
-.header button{background:transparent;color:white;font-size:21px;padding:8px}
-
-.tabs{
- display:flex;background:#075e54;color:#c9e5df;
- justify-content:space-around;height:48px;align-items:center;
-}
-.tab{
- flex:1;height:100%;background:transparent;color:inherit;
- font-weight:bold;font-size:13px;
-}
-.tab.active{color:white;border-bottom:3px solid white}
-
-.content{flex:1;overflow-y:auto;background:#fff}
-.search{padding:12px;background:white}
-.search input{
- width:100%;border:0;background:#f0f2f5;
- padding:12px 17px;border-radius:25px;outline:none;
-}
-.chat-item{
- display:flex;align-items:center;padding:13px 15px;
- gap:13px;border-bottom:1px solid #eee;
- cursor:pointer;
-}
-.avatar{
- width:49px;height:49px;border-radius:50%;
- background:#d9eee8;color:#075e54;
- display:flex;align-items:center;justify-content:center;
- font-size:21px;font-weight:bold;
-}
-.chat-detail{flex:1;min-width:0}
-.chat-detail strong{font-size:15px}
-.chat-detail p{font-size:13px;color:#777;margin-top:5px}
-.chat-detail small{float:right;color:#888;font-size:11px}
-
-/* CHAT WINDOW */
-#chat-window{
- position:absolute;inset:0;background:#efeae2;
- display:flex;flex-direction:column;z-index:5;
-}
-.chat-header{
- height:62px;background:#075e54;color:white;
- display:flex;align-items:center;padding:0 10px;gap:10px;
-}
-.chat-header button{background:transparent;color:white;font-size:22px;padding:8px}
-.chat-person{flex:1;font-weight:bold}
-.chat-messages{
- flex:1;overflow-y:auto;padding:16px;
- display:flex;flex-direction:column;gap:10px;
-}
-.bubble{
- max-width:82%;padding:10px 13px;border-radius:10px;
- background:white;font-size:14px;align-self:flex-start;
- box-shadow:0 1px 2px #0001;
-}
-.bubble.mine{background:#d9fdd3;align-self:flex-end}
-.chat-compose{
- display:flex;gap:8px;padding:9px;background:#f0f2f5;
- align-items:center;
-}
-.chat-compose input{
- flex:1;border:0;outline:0;background:white;
- padding:13px;border-radius:25px;min-width:0;
-}
-.send{
- width:43px;height:43px;border-radius:50%;
- background:#128c7e;color:white;font-size:18px;
-}
-.footer{
- height:65px;background:white;display:flex;
- justify-content:space-around;align-items:center;
- border-top:1px solid #eee;
-}
-.footer button{background:transparent;color:#666;font-size:12px}
-.footer span{display:block;font-size:22px;margin-bottom:3px}
-
-@media(max-width:380px){
- .login-card{padding:25px 17px}
- .brand{font-size:24px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#030806" />
+  <title>AG CONNECT — Ambition Guru College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <!-- Global SVG Definitions (Original AG Graduation Cap Logo) -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;">
+    <defs>
+      <g id="ag-logo-symbol" viewBox="0 0 120 120">
+        <!-- Top Diamond Cap with Isometric G Cutout -->
+        <path d="M60 14 L108 39 L60 64 L12 39 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/>
+        <path d="M60 39 L84 39 L60 51.5 L36 39 L60 26.5 L74 33.8" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Lower Isometric A/Base Bracket -->
+        <path d="M27 59 V74 L60 91 L93 74 V59" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Tassel on Left -->
+        <line x1="16" y1="42" x2="16" y2="70" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="16" cy="73" r="3.5" fill="currentColor"/>
+        <path d="M13 76 L19 76 L20.5 86 L11.5 86 Z" fill="currentColor"/>
+      </g>
+    </defs>
+  </svg>
 
-<!-- LOGIN SCREEN -->
-<section id="login">
- <div class="login-card">
-  <img src="ag-logo.png" class="logo" alt="AG College Logo"
-       onerror="this.style.display='none'">
-  <div class="brand">AG CONNECT</div>
-  <div class="tagline">Ambition Guru College</div>
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="toast-container"></div>
 
-  <div id="phone-section">
-   <h2 class="login-title">Welcome Back!</h2>
-   <p class="login-info">Enter your phone number to continue</p>
-
-   <div class="phone-row">
-    <span>🇳🇵 +977</span>
-    <input id="phone" type="tel" placeholder="98XXXXXXXX"
-           maxlength="10" autocomplete="tel-national">
-   </div>
-
-   <button class="primary" id="send-otp">CONTINUE</button>
+  <!-- Firebase Config Setup Modal (if firebase.js has placeholder keys) -->
+  <div id="config-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <h3>Connect Firebase Project</h3>
+      </div>
+      <p class="modal-desc">Paste your Firebase Web App config JSON to activate live Phone OTP, Firestore & Storage.</p>
+      <textarea id="firebase-config-input" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+      <div class="modal-actions">
+        <button id="save-config-btn" class="btn-primary full-width">SAVE & INITIALIZE</button>
+      </div>
+    </div>
   </div>
 
-  <div id="otp-section" class="hidden">
-   <h2 class="login-title">Verify Number</h2>
-   <p class="login-info">Enter the OTP sent to your phone</p>
-   <input id="otp" class="otp-input" type="text"
-          inputmode="numeric" maxlength="6" placeholder="------">
-   <button class="primary" id="verify-otp">VERIFY & LOGIN</button>
-   <button class="secondary" id="back">CHANGE NUMBER</button>
+  <!-- ==================== 1. LOGIN & OTP SCREEN ==================== -->
+  <section id="auth-screen" class="screen active">
+    <div class="auth-bg-pattern"></div>
+    <svg class="auth-watermark-logo" viewBox="0 0 120 120"><use href="#ag-logo-symbol"/></svg>
+
+    <div class="auth-card glass-card">
+      <div class="auth-brand-header">
+        <svg class="ag-logo-lg neon-text" viewBox="0 0 120 120"><use href="#ag-logo-symbol"/></svg>
+        <div class="brand-divider"></div>
+        <div class="brand-titles">
+          <h1>AG <span class="neon-text">CONNECT</span></h1>
+          <p class="college-subtitle">Ambition Guru College</p>
+          <span class="tagline-pill">Connect • Chat • Call</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Phone Input -->
+      <div id="phone-step" class="auth-step">
+        <p class="step-instruction">Enter your <strong class="neon-text">PHONE NUMBER</strong></p>
+
+        <div class="country-select-wrap">
+          <select id="country-select" aria-label="Country Code">
+            <option value="+977" selected>🇳🇵 Nepal (+977)</option>
+            <option value="+91">🇮🇳 India (+91)</option>
+            <option value="+1">🇺🇸 United States (+1)</option>
+            <option value="+44">🇬🇧 United Kingdom (+44)</option>
+            <option value="+61">🇦🇺 Australia (+61)</option>
+            <option value="+81">🇯🇵 Japan (+81)</option>
+            <option value="+971">🇦🇪 UAE (+971)</option>
+          </select>
+        </div>
+
+        <div class="phone-input-pill">
+          <span id="dial-code-display" class="dial-code">+977</span>
+          <input type="tel" id="phone-input" placeholder="98XXXXXXXX" maxlength="15" autocomplete="tel" />
+          <button id="send-otp-btn" class="pill-arrow-btn" aria-label="Continue">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <button id="continue-phone-btn" class="btn-primary full-width mt-16">
+          <span class="btn-label">CONTINUE</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </div>
+
+      <!-- Step 2: 6-Digit OTP Verification -->
+      <div id="otp-step" class="auth-step hidden">
+        <p class="step-instruction">Verify SMS Code sent to <strong id="display-sent-phone" class="neon-text">+977</strong></p>
+
+        <div class="otp-boxes" id="otp-inputs">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" />
+        </div>
+
+        <button id="verify-otp-btn" class="btn-primary full-width mt-16">
+          <span class="btn-label">VERIFY & LOGIN</span>
+          <span class="spinner hidden"></span>
+        </button>
+
+        <button id="change-number-btn" class="btn-ghost full-width mt-10">CHANGE NUMBER</button>
+      </div>
+
+      <!-- Step 3: First-Time Profile Setup -->
+      <div id="onboarding-step" class="auth-step hidden">
+        <p class="step-instruction">Complete Student / Faculty Profile</p>
+        <div class="avatar-upload-circle" id="onboard-avatar-trigger">
+          <img id="onboard-avatar-preview" src="" alt="" class="hidden" />
+          <span id="onboard-avatar-placeholder">+ Photo</span>
+          <input type="file" id="onboard-avatar-file" accept="image/*" hidden />
+        </div>
+        <input type="text" id="onboard-name" class="neon-input mt-12" placeholder="Full Name (e.g., Anjali Yadav)" maxlength="40" />
+        <input type="text" id="onboard-about" class="neon-input mt-10" placeholder="Department / Batch (e.g., BCA 3rd Year)" maxlength="80" />
+        <button id="complete-profile-btn" class="btn-primary full-width mt-16">ENTER AG CONNECT</button>
+      </div>
+
+      <div id="auth-error" class="error-banner hidden"></div>
+      <div id="recaptcha-container"></div>
+
+      <button id="need-help-btn" class="need-help-link">Need Help?</button>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAIN DASHBOARD SCREEN ==================== -->
+  <section id="dashboard-screen" class="screen hidden">
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <svg class="ag-logo-sm neon-text" viewBox="0 0 120 120"><use href="#ag-logo-symbol"/></svg>
+        <span class="app-title">AG <span class="neon-text">Connect</span></span>
+      </div>
+      <div class="header-right">
+        <button id="toggle-search-btn" class="icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="header-profile-pill" id="header-profile-btn">
+          <img id="header-user-avatar" src="https://ui-avatars.com/api/?name=AG&background=062618&color=10b981" alt="Profile" />
+          <span class="online-dot"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Expandable Search Bar -->
+    <div id="search-bar-wrap" class="search-bar-wrap">
+      <input type="search" id="global-search-input" placeholder="Search chats, students, groups, or phone numbers..." />
+    </div>
+
+    <!-- Top Quick Tabs (CHATS, STATUS, CALLS) -->
+    <nav class="top-tabs">
+      <button class="top-tab active" data-tab="chats">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        <span>Chats</span>
+        <span id="total-unread-pill" class="badge-pill hidden">0</span>
+      </button>
+      <button class="top-tab" data-tab="status">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        <span>Status</span>
+      </button>
+      <button class="top-tab" data-tab="calls">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <span>Calls</span>
+      </button>
+    </nav>
+
+    <!-- Main Scrollable Tab Panels -->
+    <main class="dashboard-content">
+      <!-- PANEL: CHATS -->
+      <div id="tab-chats" class="tab-panel active">
+        <div id="chat-list" class="item-list">
+          <div class="empty-state">Loading conversations...</div>
+        </div>
+      </div>
+
+      <!-- PANEL: STATUS -->
+      <div id="tab-status" class="tab-panel hidden">
+        <div class="status-my-card glass-card" id="add-status-btn">
+          <div class="avatar-ring">
+            <img id="status-my-avatar" src="https://ui-avatars.com/api/?name=AG&background=062618&color=10b981" alt="My Status" />
+            <span class="add-plus">+</span>
+          </div>
+          <div class="item-info">
+            <h4>My Status</h4>
+            <p>Tap to add photo or video update (24h)</p>
+          </div>
+          <button id="status-privacy-btn" class="btn-chip" onclick="event.stopPropagation()">Privacy</button>
+        </div>
+        <h5 class="section-label">RECENT UPDATES</h5>
+        <div id="status-list" class="item-list"></div>
+      </div>
+
+      <!-- PANEL: CALLS -->
+      <div id="tab-calls" class="tab-panel hidden">
+        <div id="call-history-list" class="item-list">
+          <div class="empty-state">No recent calls</div>
+        </div>
+      </div>
+
+      <!-- PANEL: GROUPS (Accessible from Bottom Nav) -->
+      <div id="tab-groups" class="tab-panel hidden">
+        <div class="panel-action-bar">
+          <h4>College Groups & Departments</h4>
+          <button id="open-create-group-btn" class="btn-primary btn-sm">+ New Group</button>
+        </div>
+        <div id="groups-list" class="item-list"></div>
+      </div>
+
+      <!-- PANEL: SETTINGS & PROFILE (Accessible from Bottom Nav) -->
+      <div id="tab-settings" class="tab-panel hidden">
+        <div class="profile-hero glass-card">
+          <div class="avatar-edit-wrap" id="edit-avatar-trigger">
+            <img id="settings-avatar" src="https://ui-avatars.com/api/?name=AG&background=062618&color=10b981" alt="Avatar" />
+            <span class="cam-badge">📷</span>
+            <input type="file" id="settings-avatar-input" accept="image/*" hidden />
+          </div>
+          <h3 id="settings-display-name">Student</h3>
+          <p id="settings-phone" class="neon-text">+977</p>
+          <p id="settings-about" class="about-text">Ambition Guru College</p>
+          <button id="edit-profile-modal-btn" class="btn-outline btn-sm mt-10">Edit Profile</button>
+        </div>
+
+        <div class="settings-group glass-card">
+          <h5 class="section-label">PRIVACY & NOTIFICATIONS</h5>
+          <div class="setting-row">
+            <div>
+              <strong>Online Status Visibility</strong>
+              <p>Show when you are active on AG Connect</p>
+            </div>
+            <input type="checkbox" id="toggle-online-privacy" class="neon-switch" checked />
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Last Seen Timestamp</strong>
+              <p>Allow classmates to see your last seen</p>
+            </div>
+            <input type="checkbox" id="toggle-lastseen-privacy" class="neon-switch" checked />
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Push & Sound Alerts</strong>
+              <p>In-app chime for incoming messages & calls</p>
+            </div>
+            <input type="checkbox" id="toggle-notifications" class="neon-switch" checked />
+          </div>
+        </div>
+
+        <div class="settings-group glass-card">
+          <button id="view-blocked-btn" class="setting-link-row">
+            <span>🚫 Blocked Contacts</span>
+            <span id="blocked-count-badge" class="badge-pill">0</span>
+          </button>
+          <button id="settings-help-btn" class="setting-link-row">
+            <span>❓ Help & Ambition Guru IT Support</span>
+            <span>›</span>
+          </button>
+          <button id="logout-btn" class="setting-link-row danger-text">
+            <span>🚪 Logout</span>
+            <span>›</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Action Button (New Chat) -->
+    <button id="fab-new-chat" class="fab-btn" aria-label="Start New Chat">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+    </button>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="chats">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chats</span>
+      </button>
+      <button class="nav-item" data-nav="calls">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Calls</span>
+      </button>
+      <button class="nav-item" data-nav="groups">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Groups</span>
+      </button>
+      <button class="nav-item" data-nav="settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ==================== 3. CONVERSATION VIEW SCREEN ==================== -->
+  <section id="chat-room-screen" class="screen hidden">
+    <header class="chat-room-header">
+      <button id="back-to-dashboard-btn" class="icon-btn" aria-label="Back">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="chat-peer-info" id="chat-header-info-trigger">
+        <img id="chat-peer-avatar" src="" alt="Peer" />
+        <div>
+          <h4 id="chat-peer-name">Peer Name</h4>
+          <span id="chat-peer-status" class="peer-status-text">Online</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="start-audio-call-btn" class="icon-btn neon-text" title="Voice Call">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </button>
+        <button id="start-video-call-btn" class="icon-btn neon-text" title="Video Call">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+        </button>
+        <button id="chat-menu-btn" class="icon-btn" title="More">⋮</button>
+      </div>
+    </header>
+
+    <!-- Chat Dropdown Menu -->
+    <div id="chat-dropdown-menu" class="dropdown-menu glass-card hidden">
+      <button id="menu-group-info-btn" class="hidden">Group Info & Members</button>
+      <button id="menu-block-user-btn">Block / Unblock Contact</button>
+      <button id="menu-clear-chat-btn">Clear Chat History</button>
+    </div>
+
+    <!-- Messages Container -->
+    <div id="messages-container" class="messages-container"></div>
+
+    <!-- Reply Preview Bar -->
+    <div id="reply-preview-bar" class="reply-preview-bar hidden">
+      <div class="reply-bar-content">
+        <strong id="reply-sender-name" class="neon-text">Replying to</strong>
+        <p id="reply-text-snippet">Message snippet...</p>
+      </div>
+      <button id="cancel-reply-btn" class="icon-btn">✕</button>
+    </div>
+
+    <!-- Emoji Picker Drawer -->
+    <div id="emoji-drawer" class="emoji-drawer glass-card hidden">
+      <span>😀</span><span>😂</span><span>🥰</span><span>😎</span><span>🙏</span><span>👍</span><span>🔥</span><span>🎉</span>
+      <span>🎓</span><span>📚</span><span>💻</span><span>✅</span><span>❤️</span><span>😭</span><span>🤔</span><span>👏</span>
+    </div>
+
+    <!-- Upload Progress Bar -->
+    <div id="upload-progress-bar" class="upload-progress hidden">
+      <div id="upload-progress-fill" class="upload-progress-fill"></div>
+    </div>
+
+    <!-- Bottom Message Composer -->
+    <footer class="chat-composer">
+      <button id="emoji-toggle-btn" class="icon-btn" aria-label="Emoji">😊</button>
+      <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off" />
+      <label class="icon-btn" title="Attach File">
+        📎
+        <input type="file" id="attach-file-input" hidden />
+      </label>
+      <label class="icon-btn" title="Send Photo/Video">
+        📷
+        <input type="file" id="attach-media-input" accept="image/*,video/*" hidden />
+      </label>
+      <button id="send-message-btn" class="send-circle-btn" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ==================== 4. WEBRTC CALLING OVERLAY ==================== -->
+  <section id="call-screen" class="screen call-overlay hidden">
+    <video id="remote-video" autoplay playsinline></video>
+    <video id="local-video" autoplay playsinline muted></video>
+
+    <div class="call-top-info">
+      <svg class="ag-logo-sm neon-text" viewBox="0 0 120 120"><use href="#ag-logo-symbol"/></svg>
+      <span class="call-encrypted-label">AG CONNECT • WebRTC Encrypted</span>
+    </div>
+
+    <div id="call-peer-card" class="call-peer-center">
+      <div class="call-avatar-pulse">
+        <img id="call-peer-avatar" src="" alt="Caller" />
+      </div>
+      <h2 id="call-peer-name">Caller Name</h2>
+      <p id="call-status-text" class="neon-text">Calling...</p>
+      <p id="call-timer" class="call-timer hidden">00:00</p>
+    </div>
+
+    <!-- Incoming Call Controls -->
+    <div id="incoming-call-controls" class="call-controls-bar hidden">
+      <button id="reject-call-btn" class="call-action-btn btn-danger">
+        <span>✕</span>
+        <small>Decline</small>
+      </button>
+      <button id="accept-call-btn" class="call-action-btn btn-accept">
+        <span>📞</span>
+        <small>Accept</small>
+      </button>
+    </div>
+
+    <!-- Active / Outgoing Call Controls -->
+    <div id="active-call-controls" class="call-controls-bar">
+      <button id="toggle-mic-btn" class="call-ctrl-btn" title="Mute">🎤</button>
+      <button id="toggle-cam-btn" class="call-ctrl-btn" title="Camera">📹</button>
+      <button id="switch-cam-btn" class="call-ctrl-btn" title="Flip Camera">🔄</button>
+      <button id="toggle-speaker-btn" class="call-ctrl-btn" title="Speaker">🔊</button>
+      <button id="end-call-btn" class="call-action-btn btn-danger" title="End Call">📞</button>
+    </div>
+  </section>
+
+  <!-- ==================== MODALS (NEW CHAT, GROUP, STATUS, HELP) ==================== -->
+  <!-- New Chat Contact Directory Modal -->
+  <div id="new-chat-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <h3>Start New Chat</h3>
+        <button class="close-modal-btn icon-btn">✕</button>
+      </div>
+      <input type="text" id="contact-search-input" class="neon-input" placeholder="Search registered students by name or phone..." />
+      <div id="registered-users-list" class="item-list modal-scroll-list mt-10"></div>
+    </div>
   </div>
 
-  <div id="recaptcha-container"></div>
-  <p id="status"></p>
- </div>
-</section>
-
-<!-- MAIN APP -->
-<section id="app" class="hidden">
- <header class="header">
-  <img src="ag-logo.png" alt="AG Logo">
-  <div class="header-title">
-   <strong>AG Connect</strong>
-   <small>Ambition Guru College</small>
+  <!-- Create / Manage Group Modal -->
+  <div id="group-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <h3 id="group-modal-title">Create College Group</h3>
+        <button class="close-modal-btn icon-btn">✕</button>
+      </div>
+      <input type="text" id="group-name-input" class="neon-input" placeholder="Group Name (e.g., BCA 3rd Year)" />
+      <label class="file-label mt-10">
+        <span>📷 Choose Group Photo (Optional)</span>
+        <input type="file" id="group-photo-input" accept="image/*" hidden />
+      </label>
+      <h5 class="section-label mt-12">SELECT MEMBERS</h5>
+      <div id="group-members-checklist" class="modal-scroll-list"></div>
+      <button id="save-group-btn" class="btn-primary full-width mt-16">CREATE GROUP</button>
+    </div>
   </div>
-  <button id="logout" title="Logout">⋮</button>
- </header>
 
- <nav class="tabs">
-  <button class="tab active" data-page="chats">CHATS</button>
-  <button class="tab" data-page="calls">CALLS</button>
-  <button class="tab" data-page="groups">GROUPS</button>
- </nav>
-
- <main class="content" id="page-content">
-  <div class="search">
-   <input placeholder="Search chats..." id="search">
+  <!-- Status Upload & Viewer Modal -->
+  <div id="status-upload-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <h3>Post 24h Status</h3>
+        <button class="close-modal-btn icon-btn">✕</button>
+      </div>
+      <label class="btn-outline full-width text-center">
+        Select Photo or Video
+        <input type="file" id="status-file-input" accept="image/*,video/*" hidden />
+      </label>
+      <input type="text" id="status-caption-input" class="neon-input mt-10" placeholder="Add a caption..." />
+      <select id="status-privacy-select" class="neon-input mt-10">
+        <option value="all">Share with: All College Contacts</option>
+        <option value="contacts">Share with: My Chats Only</option>
+      </select>
+      <button id="publish-status-btn" class="btn-primary full-width mt-16">PUBLISH STATUS</button>
+    </div>
   </div>
-  <div id="chat-list">
-   <div style="padding:30px;text-align:center;color:#888">
-    <div style="font-size:35px">💬</div>
-    <p>Welcome to AG Connect</p>
-    <small>Your conversations will appear here.</small>
-   </div>
+
+  <!-- Fullscreen Status Viewer -->
+  <div id="status-viewer-modal" class="screen call-overlay hidden">
+    <div class="status-progress-track"><div id="status-timer-bar" class="status-timer-fill"></div></div>
+    <div class="status-viewer-header">
+      <img id="viewer-user-avatar" src="" alt="" />
+      <div>
+        <h4 id="viewer-user-name">Name</h4>
+        <small id="viewer-time">Just now</small>
+      </div>
+      <button id="close-status-viewer" class="icon-btn ml-auto">✕</button>
+    </div>
+    <div id="status-media-stage" class="status-media-stage"></div>
+    <p id="viewer-caption" class="status-caption-overlay"></p>
+    <div id="viewer-seen-by" class="status-seen-footer">👁 0 views</div>
   </div>
- </main>
 
- <footer class="footer">
-  <button><span>💬</span>Chats</button>
-  <button><span>📞</span>Calls</button>
-  <button><span>👥</span>Groups</button>
-  <button><span>⚙️</span>Settings</button>
- </footer>
-</section>
-
-<!-- CHAT INTERFACE PREVIEW -->
-<section id="chat-window" class="hidden">
- <header class="chat-header">
-  <button id="close-chat">‹</button>
-  <div class="chat-person">AG Connect User</div>
-  <button title="Voice call">📞</button>
-  <button title="Video call">📹</button>
- </header>
- <div class="chat-messages" id="messages">
-  <div style="text-align:center;color:#777;font-size:12px">
-   AG Connect Chat
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="close-modal-btn icon-btn">✕</button>
+      </div>
+      <input type="text" id="edit-name-input" class="neon-input" placeholder="Display Name" />
+      <input type="text" id="edit-about-input" class="neon-input mt-10" placeholder="About / Faculty / Semester" />
+      <button id="save-profile-changes-btn" class="btn-primary full-width mt-16">SAVE CHANGES</button>
+    </div>
   </div>
- </div>
- <div class="chat-compose">
-  <input id="message-input" placeholder="Message">
-  <button class="send" id="send-message">➤</button>
- </div>
-</section>
 
-<script type="module">
-import { initializeApp } from
- "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  <!-- Blocked Contacts & Help Modal -->
+  <div id="info-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <h3 id="info-modal-title">Help & Support</h3>
+        <button class="close-modal-btn icon-btn">✕</button>
+      </div>
+      <div id="info-modal-body" class="modal-scroll-list"></div>
+    </div>
+  </div>
 
-import {
- getAuth, RecaptchaVerifier, signInWithPhoneNumber,
- onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyCoj6og272zFjc-p-CHp8zOrmGhR0kvKDA",
- authDomain: "ag-connect-c6c84.firebaseapp.com",
- projectId: "ag-connect-c6c84",
- storageBucket: "ag-connect-c6c84.firebasestorage.app",
- messagingSenderId: "47740471138",
- appId: "1:47740471138:web:c99d3dd9d89f14c0604e3b",
- measurementId: "G-0BGZN2TJY9"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-const $ = id => document.getElementById(id);
-let confirmation = null;
-let verifier = null;
-
-function status(message, error=false){
- $("status").textContent = message;
- $("status").style.color = error ? "#d9534f" : "#128c7e";
-}
-
-function setupRecaptcha(){
- if(verifier) return verifier;
- verifier = new RecaptchaVerifier(auth,"recaptcha-container",{
-  size:"invisible",
-  callback:()=>{}
- });
- return verifier;
-}
-
-$("send-otp").addEventListener("click",async()=>{
- const number = $("phone").value.trim();
- if(!/^[0-9]{10}$/.test(number)){
-  status("Enter a valid 10-digit Nepal phone number.",true);
-  return;
- }
- try{
-  status("Sending OTP...");
-  const captcha = setupRecaptcha();
-  confirmation = await signInWithPhoneNumber(auth,"+977"+number,captcha);
-  $("phone-section").classList.add("hidden");
-  $("otp-section").classList.remove("hidden");
-  status("OTP sent successfully.");
- }catch(error){
-  status(error.message,true);
-  if(verifier){
-   verifier.clear();
-   verifier=null;
-  }
- }
-});
-
-$("verify-otp").addEventListener("click",async()=>{
- const code=$("otp").value.trim();
- if(!/^[0-9]{6}$/.test(code)){
-  status("Enter the 6-digit OTP.",true);
-  return;
- }
- try{
-  status("Verifying...");
-  await confirmation.confirm(code);
-  status("Login successful!");
- }catch(error){
-  status(error.message,true);
- }
-});
-
-$("back").addEventListener("click",()=>{
- $("otp-section").classList.add("hidden");
- $("phone-section").classList.remove("hidden");
- $("otp").value="";
- status("");
-});
-
-onAuthStateChanged(auth,user=>{
- if(user){
-  $("login").classList.add("hidden");
-  $("app").classList.remove("hidden");
- }else{
-  $("app").classList.add("hidden");
-  $("login").classList.remove("hidden");
- }
-});
-
-$("logout").addEventListener("click",async()=>{
- await signOut(auth);
-});
-
-document.querySelectorAll(".tab").forEach(tab=>{
- tab.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-  tab.classList.add("active");
-  const page=tab.dataset.page;
-  const content=$("page-content");
-  if(page==="chats"){
-   content.innerHTML='<div class="search"><input placeholder="Search chats..."></div><div style="padding:30px;text-align:center;color:#888">💬<p>Your chats will appear here.</p></div>';
-  }else if(page==="calls"){
-   content.innerHTML='<div style="padding:30px;text-align:center;color:#888">📞<p>Your call history will appear here.</p></div>';
-  }else{
-   content.innerHTML='<div style="padding:30px;text-align:center;color:#888">👥<p>Your groups will appear here.</p></div>';
-  }
- });
-});
-
-$("close-chat").addEventListener("click",()=>{
- $("chat-window").classList.add("hidden");
-});
-
-$("send-message").addEventListener("click",()=>{
- const input=$("message-input");
- const value=input.value.trim();
- if(!value)return;
- const bubble=document.createElement("div");
- bubble.className="bubble mine";
- bubble.textContent=value;
- $("messages").appendChild(bubble);
- input.value="";
- $("messages").scrollTop=$("messages").scrollHeight;
-});
-
-$("message-input").addEventListener("keydown",e=>{
- if(e.key==="Enter")$("send-message").click();
-});
-</script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
