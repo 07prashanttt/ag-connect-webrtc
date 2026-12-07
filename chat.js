@@ -1,144 +1,388 @@
-
+// chat.js — Real-Time 1-to-1 Messaging, Typing Indicators, Read Receipts & Replies
 import {
-  auth,
   db,
   collection,
   doc,
-  addDoc,
   setDoc,
   getDoc,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
   query,
   where,
   orderBy,
   onSnapshot,
-  serverTimestamp
+  serverTimestamp,
+  increment
 } from "./firebase.js";
+import { uploadMediaFile } from "./storage.js";
 
-// Create or open a conversation
-export async function createChat(otherUserId) {
-  if (!auth.currentUser) throw new Error("Login required");
-  if (!otherUserId || otherUserId === auth.currentUser.uid) {
-    throw new Error("Invalid user");
-  }
+let activeChatId = null;
+let activePeer = null;
+let isGroupChat = false;
+let messagesUnsub = null;
+let chatMetaUnsub = null;
+let peerPresenceUnsub = null;
+let replyContext = null;
+let typingTimeout = null;
 
-  const myId = auth.currentUser.uid;
+export function getDeterministicChatId(uid1, uid2) {
+  return [uid1, uid2].sort().join("_");
+}
 
-  const members = [myId, otherUserId].sort();
-  const chatId = members.join("_");
+/**
+ * Subscribe to the user's real-time conversation list
+ */
+export function listenToConversations(currentUser, onUpdate) {
+  const q = query(
+    collection(db, "chats"),
+    where("participants", "array-contains", currentUser.uid)
+  );
 
-  const chatRef = doc(db, "chats", chatId);
-  const existing = await getDoc(chatRef);
+  return onSnapshot(q, (snapshot) => {
+    const chats = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    chats.sort((a, b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0));
+    onUpdate(chats);
+  });
+}
 
-  if (!existing.exists()) {
-    await setDoc(chatRef, {
-      members,
-      createdAt: serverTimestamp(),
-      lastMessage: "",
-      updatedAt: serverTimestamp()
+/**
+ * Open a 1-to-1 or Group Chat Room
+ */
+export async function openChatRoom({ chatId, peerUser = null, groupData = null, currentUser, showToast }) {
+  cleanupChatListeners();
+
+  isGroupChat = Boolean(groupData);
+  activePeer = peerUser;
+  activeChatId = isGroupChat ? groupData.id : chatId || getDeterministicChatId(currentUser.uid, peerUser.uid);
+
+  const screen = document.getElementById("chat-room-screen");
+  const dash = document.getElementById("dashboard-screen");
+  dash.classList.add("hidden");
+  screen.classList.remove("hidden");
+
+  // Update Header UI
+  const peerNameEl = document.getElementById("chat-peer-name");
+  const peerAvatarEl = document.getElementById("chat-peer-avatar");
+  const peerStatusEl = document.getElementById("chat-peer-status");
+  const groupInfoBtn = document.getElementById("menu-group-info-btn");
+
+  if (isGroupChat) {
+    peerNameEl.textContent = groupData.name;
+    peerAvatarEl.src =
+      groupData.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(groupData.name)}&background=064e3b&color=22c55e`;
+    peerStatusEl.textContent = `${groupData.members?.length || 1} members`;
+    groupInfoBtn.classList.remove("hidden");
+  } else {
+    peerNameEl.textContent = peerUser.displayName || peerUser.phoneNumber;
+    peerAvatarEl.src =
+      peerUser.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(peerUser.displayName || "AG")}&background=064e3b&color=22c55e`;
+    groupInfoBtn.classList.add("hidden");
+
+    // Ensure 1-to-1 chat document exists
+    const chatRef = doc(db, "chats", activeChatId);
+    const snap = await getDoc(chatRef);
+    if (!snap.exists()) {
+      await setDoc(chatRef, {
+        participants: [currentUser.uid, peerUser.uid],
+        participantDetails: {
+          [currentUser.uid]: {
+            displayName: currentUser.displayName,
+            photoURL: currentUser.photoURL || "",
+            phoneNumber: currentUser.phoneNumber
+          },
+          [peerUser.uid]: {
+            displayName: peerUser.displayName,
+            photoURL: peerUser.photoURL || "",
+            phoneNumber: peerUser.phoneNumber
+          }
+        },
+        lastMessage: "",
+        updatedAt: serverTimestamp(),
+        unreadCount: { [currentUser.uid]: 0, [peerUser.uid]: 0 },
+        typing: {}
+      });
+    } else {
+      await updateDoc(chatRef, { [`unreadCount.${currentUser.uid}`]: 0 });
+    }
+
+    // Listen to Peer Online / Last-Seen Status
+    peerPresenceUnsub = onSnapshot(doc(db, "users", peerUser.uid), (uSnap) => {
+      if (!uSnap.exists()) return;
+      const u = uSnap.data();
+      if (u.privacy?.showOnline !== false && u.online) {
+        peerStatusEl.textContent = "Online";
+      } else if (u.privacy?.showLastSeen !== false && u.lastSeen) {
+        const dt = u.lastSeen.toDate();
+        peerStatusEl.textContent = `Last seen ${dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      } else {
+        peerStatusEl.textContent = "Ambition Guru College";
+      }
     });
   }
 
-  return chatId;
+  // Listen to Typing Indicator on Chat / Group Doc
+  const parentCollection = isGroupChat ? "groups" : "chats";
+  chatMetaUnsub = onSnapshot(doc(db, parentCollection, activeChatId), (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    const typingMap = data.typing || {};
+    const someoneTyping = Object.entries(typingMap).some(([uid, isTyping]) => uid !== currentUser.uid && isTyping);
+    if (someoneTyping) {
+      peerStatusEl.textContent = "typing...";
+    } else if (isGroupChat) {
+      peerStatusEl.textContent = `${data.members?.length || 1} members`;
+    }
+  });
+
+  // Listen to Real-Time Messages Subcollection
+  const msgsRef = collection(db, parentCollection, activeChatId, "messages");
+  const msgsQuery = query(msgsRef, orderBy("createdAt", "asc"));
+
+  messagesUnsub = onSnapshot(msgsQuery, async (snapshot) => {
+    const container = document.getElementById("messages-container");
+    container.innerHTML = "";
+
+    for (const docSnap of snapshot.docs) {
+      const msg = { id: docSnap.id, ...docSnap.data() };
+      renderMessageBubble(container, msg, currentUser, parentCollection);
+
+      // Mark incoming messages as 'seen'
+      if (msg.senderId !== currentUser.uid && msg.status !== "seen") {
+        updateDoc(doc(db, parentCollection, activeChatId, "messages", msg.id), {
+          status: "seen"
+        }).catch(() => {});
+      }
+    }
+
+    if (!isGroupChat) {
+      updateDoc(doc(db, "chats", activeChatId), {
+        [`unreadCount.${currentUser.uid}`]: 0
+      }).catch(() => {});
+    }
+
+    container.scrollTop = container.scrollHeight;
+  });
+
+  bindComposerEvents(currentUser, parentCollection, showToast);
 }
 
-// Send a text message
-export async function sendMessage(chatId, text) {
-  if (!auth.currentUser) throw new Error("Login required");
+function renderMessageBubble(container, msg, currentUser, parentCollection) {
+  const isMe = msg.senderId === currentUser.uid;
+  const bubble = document.createElement("div");
+  bubble.className = `msg-bubble ${isMe ? "msg-outgoing" : "msg-incoming"}`;
 
-  const message = text.trim();
-  if (!message) throw new Error("Message cannot be empty");
-
-  const chatRef = doc(db, "chats", chatId);
-  const chatSnapshot = await getDoc(chatRef);
-
-  if (!chatSnapshot.exists()) throw new Error("Chat not found");
-
-  const members = chatSnapshot.data().members || [];
-
-  if (!members.includes(auth.currentUser.uid)) {
-    throw new Error("You are not a member of this chat");
+  let html = "";
+  if (isGroupChat && !isMe) {
+    html += `<div class="msg-sender-tag">${escapeHtml(msg.senderName || "Member")}</div>`;
   }
 
-  await addDoc(collection(db, "chats", chatId, "messages"), {
-    senderId: auth.currentUser.uid,
-    text: message,
-    type: "text",
-    createdAt: serverTimestamp(),
-    seenBy: [auth.currentUser.uid]
+  if (msg.replyTo) {
+    html += `<div class="msg-quote"><strong>${escapeHtml(msg.replyTo.senderName)}</strong><br/>${escapeHtml(msg.replyTo.text)}</div>`;
+  }
+
+  if (msg.deleted) {
+    html += `<em style="opacity:0.65;">🚫 This message was deleted</em>`;
+  } else {
+    if (msg.mediaUrl) {
+      if (msg.mediaType === "image") {
+        html += `<img src="${msg.mediaUrl}" class="msg-media" alt="Photo" loading="lazy" />`;
+      } else if (msg.mediaType === "video") {
+        html += `<video src="${msg.mediaUrl}" class="msg-media" controls playsinline></video>`;
+      } else {
+        html += `<a href="${msg.mediaUrl}" target="_blank" rel="noopener" style="color:#a7f3d0;display:block;margin-bottom:4px;">📄 ${escapeHtml(msg.fileName || "Attachment")}</a>`;
+      }
+    }
+    if (msg.text) {
+      html += `<div>${escapeHtml(msg.text)}</div>`;
+    }
+  }
+
+  const timeStr = msg.createdAt?.toDate
+    ? msg.createdAt.toDate().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    : "...";
+
+  let ticks = "";
+  if (isMe && !msg.deleted) {
+    if (msg.status === "seen") ticks = `<span class="tick-seen">✓✓</span>`;
+    else if (msg.status === "delivered") ticks = `<span>✓✓</span>`;
+    else ticks = `<span>✓</span>`;
+  }
+
+  html += `<div class="msg-meta"><span>${timeStr}</span>${ticks}</div>`;
+  bubble.innerHTML = html;
+
+  // Tap/Click Message for Reply or Delete
+  bubble.addEventListener("click", () => {
+    if (msg.deleted) return;
+    setReplyContext({
+      id: msg.id,
+      senderName: isMe ? "You" : msg.senderName || activePeer?.displayName || "Contact",
+      text: msg.text || `[${msg.mediaType || "Media"}]`
+    });
   });
 
-  const preview = message.slice(0, 100);
+  if (isMe && !msg.deleted) {
+    bubble.addEventListener("contextmenu", async (e) => {
+      e.preventDefault();
+      if (confirm("Delete this message for everyone?")) {
+        await updateDoc(doc(db, parentCollection, activeChatId, "messages", msg.id), {
+          deleted: true,
+          text: "",
+          mediaUrl: ""
+        });
+      }
+    });
+  }
 
-  await setDoc(chatRef, {
-    lastMessage: preview,
-    lastMessageSender: auth.currentUser.uid,
-    updatedAt: serverTimestamp()
-  }, { merge: true });
+  container.appendChild(bubble);
 }
 
-// Listen to real-time messages
-export function listenMessages(chatId, callback) {
-  if (!auth.currentUser) throw new Error("Login required");
+function setReplyContext(ctx) {
+  replyContext = ctx;
+  const bar = document.getElementById("reply-preview-bar");
+  document.getElementById("reply-sender-name").textContent = `Replying to ${ctx.senderName}`;
+  document.getElementById("reply-text-snippet").textContent = ctx.text;
+  bar.classList.remove("hidden");
+  document.getElementById("message-input").focus();
+}
 
-  const chatRef = doc(db, "chats", chatId);
+export function clearReplyContext() {
+  replyContext = null;
+  document.getElementById("reply-preview-bar").classList.add("hidden");
+}
 
-  const messagesQuery = query(
-    collection(db, "chats", chatId, "messages"),
-    orderBy("createdAt", "asc")
-  );
+function bindComposerEvents(currentUser, parentCollection, showToast) {
+  const input = document.getElementById("message-input");
+  const sendBtn = document.getElementById("send-message-btn");
+  const mediaInput = document.getElementById("attach-media-input");
+  const fileInput = document.getElementById("attach-file-input");
 
-  let stopMessages = null;
+  const sendText = async () => {
+    const text = input.value.trim();
+    if (!text || !activeChatId) return;
+    input.value = "";
+    await dispatchMessage({ text, currentUser, parentCollection });
+  };
 
-  const stopChat = onSnapshot(chatRef, snapshot => {
-    const data = snapshot.data();
-
-    if (!snapshot.exists() ||
-        !data?.members?.includes(auth.currentUser.uid)) {
-      callback([]);
-      return;
+  sendBtn.onclick = sendText;
+  input.onkeydown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      sendText();
     }
+  };
 
-    if (!stopMessages) {
-      stopMessages = onSnapshot(messagesQuery, messagesSnapshot => {
-        callback(messagesSnapshot.docs.map(message => ({
-          id: message.id,
-          ...message.data()
-        })));
+  // Real-time typing status update
+  input.oninput = () => {
+    if (!activeChatId) return;
+    updateDoc(doc(db, parentCollection, activeChatId), {
+      [`typing.${currentUser.uid}`]: true
+    }).catch(() => {});
+
+    clearTimeout(typingTimeout);
+    typingTimeout = setTimeout(() => {
+      updateDoc(doc(db, parentCollection, activeChatId), {
+        [`typing.${currentUser.uid}`]: false
+      }).catch(() => {});
+    }, 1800);
+  };
+
+  const handleFileUpload = async (file) => {
+    if (!file) return;
+    const progressWrap = document.getElementById("upload-progress-bar");
+    const progressFill = document.getElementById("upload-progress-fill");
+    progressWrap.classList.remove("hidden");
+
+    try {
+      const uploaded = await uploadMediaFile(file, `chats/${activeChatId}`, (pct) => {
+        progressFill.style.width = `${pct}%`;
       });
+      await dispatchMessage({
+        text: "",
+        mediaUrl: uploaded.url,
+        mediaType: uploaded.type,
+        fileName: uploaded.name,
+        currentUser,
+        parentCollection
+      });
+    } catch (err) {
+      showToast(err.message || "Upload failed");
+    } finally {
+      progressWrap.classList.add("hidden");
+      progressFill.style.width = "0%";
     }
-  });
+  };
 
-  return () => {
-    stopChat();
-    stopMessages?.();
+  mediaInput.onchange = (e) => {
+    handleFileUpload(e.target.files[0]);
+    e.target.value = "";
+  };
+  fileInput.onchange = (e) => {
+    handleFileUpload(e.target.files[0]);
+    e.target.value = "";
   };
 }
 
-// Mark a message as seen
-export async function markMessageSeen(chatId, messageId) {
-  if (!auth.currentUser) throw new Error("Login required");
+async function dispatchMessage({ text = "", mediaUrl = "", mediaType = "", fileName = "", currentUser, parentCollection }) {
+  const payload = {
+    senderId: currentUser.uid,
+    senderName: currentUser.displayName || currentUser.phoneNumber,
+    text,
+    mediaUrl,
+    mediaType,
+    fileName,
+    replyTo: replyContext ? { ...replyContext } : null,
+    status: "delivered",
+    deleted: false,
+    createdAt: serverTimestamp()
+  };
 
-  const messageRef = doc(
-    db, "chats", chatId, "messages", messageId
-  );
+  clearReplyContext();
 
-  const messageSnapshot = await getDoc(messageRef);
+  await addDoc(collection(db, parentCollection, activeChatId, "messages"), payload);
 
-  if (!messageSnapshot.exists()) return;
+  const previewText = text || (mediaType === "image" ? "📷 Photo" : mediaType === "video" ? "🎥 Video" : `📄 ${fileName}`);
+  const parentUpdate = {
+    lastMessage: previewText,
+    updatedAt: serverTimestamp(),
+    [`typing.${currentUser.uid}`]: false
+  };
 
-  const chatSnapshot = await getDoc(doc(db, "chats", chatId));
-
-  if (!chatSnapshot.exists() ||
-      !chatSnapshot.data().members.includes(auth.currentUser.uid)) {
-    throw new Error("Not allowed");
+  if (!isGroupChat && activePeer) {
+    parentUpdate[`unreadCount.${activePeer.uid}`] = increment(1);
   }
 
-  const data = messageSnapshot.data();
-  const seenBy = data.seenBy || [];
+  await updateDoc(doc(db, parentCollection, activeChatId), parentUpdate);
+}
 
-  if (!seenBy.includes(auth.currentUser.uid)) {
-    await setDoc(messageRef, {
-      seenBy: [...seenBy, auth.currentUser.uid]
-    }, { merge: true });
-  }
+export async function clearConversationHistory() {
+  if (!activeChatId) return;
+  const parentCollection = isGroupChat ? "groups" : "chats";
+  const snap = await getDocs(collection(db, parentCollection, activeChatId, "messages"));
+  await Promise.all(snap.docs.map((d) => deleteDoc(d.ref)));
+  await updateDoc(doc(db, parentCollection, activeChatId), { lastMessage: "" });
+}
+
+export function getActiveChatState() {
+  return { activeChatId, activePeer, isGroupChat };
+}
+
+export function cleanupChatListeners() {
+  if (messagesUnsub) messagesUnsub();
+  if (chatMetaUnsub) chatMetaUnsub();
+  if (peerPresenceUnsub) peerPresenceUnsub();
+  messagesUnsub = null;
+  chatMetaUnsub = null;
+  peerPresenceUnsub = null;
+  clearReplyContext();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
