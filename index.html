@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,107 +8,183 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#e9edef;color:#111;height:100dvh;overflow:hidden}
+body{
+  font-family:Arial,sans-serif;
+  background:#e9edef;color:#111;
+  height:100dvh;overflow:hidden;
+}
 button,input{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
 /* LOGIN */
-#login{height:100dvh;background:#075e54;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px}
-.login-card{width:100%;max-width:390px;background:white;border-radius:22px;padding:30px 23px;text-align:center;box-shadow:0 15px 40px #003b3540}
-.logo{width:100px;height:100px;object-fit:contain;margin:0 auto 12px}
+#login{
+ height:100dvh;background:#075e54;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ padding:25px;
+}
+.login-card{
+ width:100%;max-width:390px;
+ background:white;border-radius:22px;
+ padding:30px 23px;text-align:center;
+ box-shadow:0 15px 40px #003b3540;
+}
+.logo{
+ width:100px;height:100px;object-fit:contain;
+ margin:0 auto 12px;
+}
 .brand{font-size:27px;font-weight:800;color:#075e54}
 .tagline{font-size:13px;color:#777;margin:9px 0 28px}
 .login-title{font-size:21px;margin-bottom:9px}
 .login-info{font-size:13px;color:#777;margin-bottom:23px}
-.phone-row{display:flex;border-bottom:2px solid #128c7e;margin-bottom:20px;padding:10px 0;gap:9px}
+.phone-row{
+ display:flex;border-bottom:2px solid #128c7e;
+ margin-bottom:20px;padding:10px 0;gap:9px;
+}
 .phone-row span{font-weight:bold;color:#075e54}
-.phone-row input{border:0;outline:0;width:100%;font-size:16px}
-.primary{background:#128c7e;color:white;border-radius:9px;padding:14px;width:100%;font-weight:bold}
-.secondary{background:#e8f5f2;color:#075e54;border-radius:9px;padding:13px;width:100%;margin-top:12px}
-.otp-input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;margin-bottom:15px;font-size:18px;letter-spacing:5px;text-align:center}
-#status{font-size:12px;margin-top:14px;color:#d9534f;overflow-wrap:anywhere}
+.phone-row input{
+ border:0;outline:0;width:100%;font-size:16px;
+}
+.primary{
+ background:#128c7e;color:white;
+ border-radius:9px;padding:14px;width:100%;
+ font-weight:bold;
+}
+.secondary{
+ background:#e8f5f2;color:#075e54;
+ border-radius:9px;padding:13px;width:100%;
+ margin-top:12px;
+}
+.otp-input{
+ width:100%;padding:14px;border:1px solid #ccc;
+ border-radius:9px;margin-bottom:15px;font-size:18px;
+ letter-spacing:5px;text-align:center;
+}
+#status{font-size:12px;margin-top:14px;color:#d9534f}
 #recaptcha-container{margin:10px auto}
 
 /* MAIN APP */
 #app{height:100dvh;display:flex;flex-direction:column;background:#efeae2}
-.header{height:65px;background:#075e54;color:white;display:flex;align-items:center;padding:0 15px;gap:12px;flex-shrink:0}
+.header{
+ height:65px;background:#075e54;color:white;
+ display:flex;align-items:center;padding:0 15px;
+ gap:12px;flex-shrink:0;
+}
 .header img{width:42px;height:42px;object-fit:contain;background:white;border-radius:50%}
 .header-title{flex:1}
 .header-title strong{font-size:18px}
 .header-title small{display:block;font-size:11px;opacity:.8;margin-top:3px}
 .header button{background:transparent;color:white;font-size:21px;padding:8px}
-.tabs{display:flex;background:#075e54;color:#c9e5df;justify-content:space-around;height:48px;align-items:center;flex-shrink:0}
-.tab{flex:1;height:100%;background:transparent;color:inherit;font-weight:bold;font-size:13px}
+
+.tabs{
+ display:flex;background:#075e54;color:#c9e5df;
+ justify-content:space-around;height:48px;align-items:center;
+}
+.tab{
+ flex:1;height:100%;background:transparent;color:inherit;
+ font-weight:bold;font-size:13px;
+}
 .tab.active{color:white;border-bottom:3px solid white}
+
 .content{flex:1;overflow-y:auto;background:#fff}
-.search{padding:12px;background:white;display:flex;gap:8px}
-.search input{flex:1;min-width:0;border:0;background:#f0f2f5;padding:12px 17px;border-radius:25px;outline:none}
-.new-chat{background:#128c7e;color:white;border-radius:20px;padding:0 14px;font-size:12px;font-weight:bold}
-.chat-item{display:flex;align-items:center;padding:13px 15px;gap:13px;border-bottom:1px solid #eee;cursor:pointer}
-.avatar{width:49px;height:49px;border-radius:50%;background:#d9eee8;color:#075e54;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold;flex-shrink:0}
+.search{padding:12px;background:white}
+.search input{
+ width:100%;border:0;background:#f0f2f5;
+ padding:12px 17px;border-radius:25px;outline:none;
+}
+.chat-item{
+ display:flex;align-items:center;padding:13px 15px;
+ gap:13px;border-bottom:1px solid #eee;
+ cursor:pointer;
+}
+.avatar{
+ width:49px;height:49px;border-radius:50%;
+ background:#d9eee8;color:#075e54;
+ display:flex;align-items:center;justify-content:center;
+ font-size:21px;font-weight:bold;
+}
 .chat-detail{flex:1;min-width:0}
-.chat-detail strong{font-size:14px;overflow-wrap:anywhere}
-.chat-detail p{font-size:13px;color:#777;margin-top:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.empty{text-align:center;color:#888;padding:35px 20px}
-.footer{height:65px;background:white;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #eee;flex-shrink:0}
+.chat-detail strong{font-size:15px}
+.chat-detail p{font-size:13px;color:#777;margin-top:5px}
+.chat-detail small{float:right;color:#888;font-size:11px}
+
+/* CHAT WINDOW */
+#chat-window{
+ position:absolute;inset:0;background:#efeae2;
+ display:flex;flex-direction:column;z-index:5;
+}
+.chat-header{
+ height:62px;background:#075e54;color:white;
+ display:flex;align-items:center;padding:0 10px;gap:10px;
+}
+.chat-header button{background:transparent;color:white;font-size:22px;padding:8px}
+.chat-person{flex:1;font-weight:bold}
+.chat-messages{
+ flex:1;overflow-y:auto;padding:16px;
+ display:flex;flex-direction:column;gap:10px;
+}
+.bubble{
+ max-width:82%;padding:10px 13px;border-radius:10px;
+ background:white;font-size:14px;align-self:flex-start;
+ box-shadow:0 1px 2px #0001;
+}
+.bubble.mine{background:#d9fdd3;align-self:flex-end}
+.chat-compose{
+ display:flex;gap:8px;padding:9px;background:#f0f2f5;
+ align-items:center;
+}
+.chat-compose input{
+ flex:1;border:0;outline:0;background:white;
+ padding:13px;border-radius:25px;min-width:0;
+}
+.send{
+ width:43px;height:43px;border-radius:50%;
+ background:#128c7e;color:white;font-size:18px;
+}
+.footer{
+ height:65px;background:white;display:flex;
+ justify-content:space-around;align-items:center;
+ border-top:1px solid #eee;
+}
 .footer button{background:transparent;color:#666;font-size:12px}
 .footer span{display:block;font-size:22px;margin-bottom:3px}
 
-/* CHAT WINDOW */
-#chat-window{position:fixed;inset:0;background:#efeae2;display:flex;flex-direction:column;z-index:5}
-.chat-header{height:62px;background:#075e54;color:white;display:flex;align-items:center;padding:0 10px;gap:10px;flex-shrink:0}
-.chat-header button{background:transparent;color:white;font-size:22px;padding:8px}
-.chat-person{flex:1;font-weight:bold;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:82%;padding:10px 13px;border-radius:10px;background:white;font-size:14px;align-self:flex-start;box-shadow:0 1px 2px #0001;overflow-wrap:anywhere}
-.bubble.mine{background:#d9fdd3;align-self:flex-end}
-.bubble small{display:block;text-align:right;font-size:10px;color:#777;margin-top:5px}
-.chat-compose{display:flex;gap:8px;padding:9px;background:#f0f2f5;align-items:center}
-.chat-compose input{flex:1;border:0;outline:0;background:white;padding:13px;border-radius:25px;min-width:0}
-.send{width:43px;height:43px;border-radius:50%;background:#128c7e;color:white;font-size:18px;flex-shrink:0}
-
-/* CALL SCREEN */
-#call-screen{position:fixed;inset:0;z-index:20;background:#102c29;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-#call-screen h2{margin-bottom:12px}
-#call-status{color:#c9e5df;margin-bottom:20px;font-size:14px}
-#local-video,#remote-video{width:100%;max-height:35vh;background:#172b29;object-fit:cover;border-radius:14px;margin:5px}
-#remote-audio{display:none}
-.call-controls{display:flex;gap:18px;margin-top:25px}
-.call-controls button{border-radius:50%;width:58px;height:58px;font-size:22px;background:#31534e;color:white}
-.call-controls .end{background:#dc3545}
-#incoming{position:fixed;z-index:30;left:12px;right:12px;bottom:85px;background:white;padding:20px;border-radius:15px;box-shadow:0 5px 25px #0003;text-align:center}
-#incoming p{margin:10px}
-.incoming-actions{display:flex;gap:12px;margin-top:15px}
-.incoming-actions button{flex:1;padding:13px;border-radius:9px;color:white;background:#128c7e}
-.incoming-actions .reject{background:#dc3545}
-@media(max-width:380px){.login-card{padding:25px 17px}.brand{font-size:24px}}
+@media(max-width:380px){
+ .login-card{padding:25px 17px}
+ .brand{font-size:24px}
+}
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
+<!-- LOGIN SCREEN -->
 <section id="login">
  <div class="login-card">
-  <img src="ag-logo.png" class="logo" alt="AG College Logo" onerror="this.style.display='none'">
+  <img src="ag-logo.png" class="logo" alt="AG College Logo"
+       onerror="this.style.display='none'">
   <div class="brand">AG CONNECT</div>
   <div class="tagline">Ambition Guru College</div>
 
   <div id="phone-section">
    <h2 class="login-title">Welcome Back!</h2>
    <p class="login-info">Enter your phone number to continue</p>
+
    <div class="phone-row">
     <span>🇳🇵 +977</span>
-    <input id="phone" type="tel" placeholder="98XXXXXXXX" maxlength="10" autocomplete="tel-national">
+    <input id="phone" type="tel" placeholder="98XXXXXXXX"
+           maxlength="10" autocomplete="tel-national">
    </div>
+
    <button class="primary" id="send-otp">CONTINUE</button>
   </div>
 
   <div id="otp-section" class="hidden">
    <h2 class="login-title">Verify Number</h2>
    <p class="login-info">Enter the OTP sent to your phone</p>
-   <input id="otp" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="------">
+   <input id="otp" class="otp-input" type="text"
+          inputmode="numeric" maxlength="6" placeholder="------">
    <button class="primary" id="verify-otp">VERIFY & LOGIN</button>
    <button class="secondary" id="back">CHANGE NUMBER</button>
   </div>
@@ -125,7 +200,7 @@ button{cursor:pointer;border:0}
   <img src="ag-logo.png" alt="AG Logo">
   <div class="header-title">
    <strong>AG Connect</strong>
-   <small id="my-phone">Ambition Guru College</small>
+   <small>Ambition Guru College</small>
   </div>
   <button id="logout" title="Logout">⋮</button>
  </header>
@@ -139,92 +214,74 @@ button{cursor:pointer;border:0}
  <main class="content" id="page-content">
   <div class="search">
    <input placeholder="Search chats..." id="search">
-   <button class="new-chat" id="new-chat">+ NEW</button>
   </div>
-  <div id="chat-list"><div class="empty">💬<p>Welcome to AG Connect</p><small>Your conversations will appear here.</small></div></div>
+  <div id="chat-list">
+   <div style="padding:30px;text-align:center;color:#888">
+    <div style="font-size:35px">💬</div>
+    <p>Welcome to AG Connect</p>
+    <small>Your conversations will appear here.</small>
+   </div>
+  </div>
  </main>
 
  <footer class="footer">
-  <button data-footer="chats"><span>💬</span>Chats</button>
-  <button data-footer="calls"><span>📞</span>Calls</button>
-  <button data-footer="groups"><span>👥</span>Groups</button>
-  <button id="settings"><span>⚙️</span>Settings</button>
+  <button><span>💬</span>Chats</button>
+  <button><span>📞</span>Calls</button>
+  <button><span>👥</span>Groups</button>
+  <button><span>⚙️</span>Settings</button>
  </footer>
 </section>
 
-<!-- CHAT -->
+<!-- CHAT INTERFACE PREVIEW -->
 <section id="chat-window" class="hidden">
  <header class="chat-header">
   <button id="close-chat">‹</button>
-  <div class="chat-person" id="chat-person">AG Connect User</div>
-  <button id="voice-call" title="Voice call">📞</button>
-  <button id="video-call" title="Video call">📹</button>
+  <div class="chat-person">AG Connect User</div>
+  <button title="Voice call">📞</button>
+  <button title="Video call">📹</button>
  </header>
- <div class="chat-messages" id="messages"></div>
+ <div class="chat-messages" id="messages">
+  <div style="text-align:center;color:#777;font-size:12px">
+   AG Connect Chat
+  </div>
+ </div>
  <div class="chat-compose">
   <input id="message-input" placeholder="Message">
   <button class="send" id="send-message">➤</button>
  </div>
 </section>
 
-<!-- CALL -->
-<section id="call-screen" class="hidden">
- <h2 id="call-title">AG Connect Call</h2>
- <p id="call-status">Connecting...</p>
- <video id="remote-video" autoplay playsinline class="hidden"></video>
- <audio id="remote-audio" autoplay></audio>
- <video id="local-video" autoplay muted playsinline class="hidden"></video>
- <div class="call-controls">
-  <button id="mute-call">🎙️</button>
-  <button id="speaker-call">🔊</button>
-  <button id="end-call" class="end">📴</button>
- </div>
-</section>
-
-<!-- INCOMING CALL -->
-<div id="incoming" class="hidden">
- <h3>Incoming AG Connect Call</h3>
- <p id="incoming-type">Someone is calling you</p>
- <div class="incoming-actions">
-  <button id="accept-call">Answer</button>
-  <button id="reject-call" class="reject">Decline</button>
- </div>
-</div>
-
 <script type="module">
-import {
- auth, db, RecaptchaVerifier, signInWithPhoneNumber,
- onAuthStateChanged, signOut, collection, doc, query,
- where, onSnapshot, updateDoc
-} from "./firebase.js";
+import { initializeApp } from
+ "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
- createChat, sendMessage, listenMessages, markMessageSeen
-} from "./chat.js";
+ getAuth, RecaptchaVerifier, signInWithPhoneNumber,
+ onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-import {
- startCall, listenForIncomingCalls, answerCall, endCall
-} from "./webrtc.js";
+const firebaseConfig = {
+ apiKey: "AIzaSyCoj6og272zFjc-p-CHp8zOrmGhR0kvKDA",
+ authDomain: "ag-connect-c6c84.firebaseapp.com",
+ projectId: "ag-connect-c6c84",
+ storageBucket: "ag-connect-c6c84.firebasestorage.app",
+ messagingSenderId: "47740471138",
+ appId: "1:47740471138:web:c99d3dd9d89f14c0604e3b",
+ measurementId: "G-0BGZN2TJY9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
 const $ = id => document.getElementById(id);
-
 let confirmation = null;
 let verifier = null;
-let currentChatId = null;
-let currentOtherId = null;
-let stopMessages = null;
-let stopChats = null;
-let stopIncoming = null;
-let activeCall = null;
-let incomingCall = null;
-let currentUser = null;
 
-function status(message,error=false){
- $("status").textContent=message;
- $("status").style.color=error?"#d9534f":"#128c7e";
+function status(message, error=false){
+ $("status").textContent = message;
+ $("status").style.color = error ? "#d9534f" : "#128c7e";
 }
 
-// PHONE LOGIN
 function setupRecaptcha(){
  if(verifier) return verifier;
  verifier = new RecaptchaVerifier(auth,"recaptcha-container",{
@@ -235,32 +292,40 @@ function setupRecaptcha(){
 }
 
 $("send-otp").addEventListener("click",async()=>{
- const number=$("phone").value.trim();
+ const number = $("phone").value.trim();
  if(!/^[0-9]{10}$/.test(number)){
   status("Enter a valid 10-digit Nepal phone number.",true);
   return;
  }
  try{
   status("Sending OTP...");
-  confirmation=await signInWithPhoneNumber(auth,"+977"+number,setupRecaptcha());
+  const captcha = setupRecaptcha();
+  confirmation = await signInWithPhoneNumber(auth,"+977"+number,captcha);
   $("phone-section").classList.add("hidden");
   $("otp-section").classList.remove("hidden");
   status("OTP sent successfully.");
  }catch(error){
   status(error.message,true);
-  if(verifier){verifier.clear();verifier=null;}
+  if(verifier){
+   verifier.clear();
+   verifier=null;
+  }
  }
 });
 
 $("verify-otp").addEventListener("click",async()=>{
  const code=$("otp").value.trim();
  if(!/^[0-9]{6}$/.test(code)){
-  status("Enter the 6-digit OTP.",true);return;
+  status("Enter the 6-digit OTP.",true);
+  return;
  }
  try{
   status("Verifying...");
   await confirmation.confirm(code);
- }catch(error){status(error.message,true);}
+  status("Login successful!");
+ }catch(error){
+  status(error.message,true);
+ }
 });
 
 $("back").addEventListener("click",()=>{
@@ -270,308 +335,55 @@ $("back").addEventListener("click",()=>{
  status("");
 });
 
-// APP AUTH
 onAuthStateChanged(auth,user=>{
- currentUser=user;
  if(user){
   $("login").classList.add("hidden");
   $("app").classList.remove("hidden");
-  $("my-phone").textContent=user.phoneNumber||"Ambition Guru College";
-  loadChats();
-  listenIncoming();
  }else{
   $("app").classList.add("hidden");
   $("login").classList.remove("hidden");
-  stopChats?.();stopChats=null;
-  stopIncoming?.();stopIncoming=null;
-  closeChat();
  }
 });
 
 $("logout").addEventListener("click",async()=>{
- try{await signOut(auth);}catch(error){alert(error.message);}
+ await signOut(auth);
 });
-
-// CHAT LIST
-function loadChats(){
- stopChats?.();
- const q=query(
-  collection(db,"chats"),
-  where("members","array-contains",currentUser.uid)
- );
-
- stopChats=onSnapshot(q,snapshot=>{
-  const list=$("chat-list");
-  list.innerHTML="";
-
-  if(snapshot.empty){
-   list.innerHTML='<div class="empty">💬<p>No chats yet</p><small>Tap + NEW to start a conversation.</small></div>';
-   return;
-  }
-
-  snapshot.forEach(item=>{
-   const data=item.data();
-   const other=(data.members||[]).find(id=>id!==currentUser.uid);
-   if(!other)return;
-
-   const div=document.createElement("div");
-   div.className="chat-item";
-
-   const avatar=document.createElement("div");
-   avatar.className="avatar";
-   avatar.textContent="👤";
-
-   const detail=document.createElement("div");
-   detail.className="chat-detail";
-
-   const name=document.createElement("strong");
-   name.textContent="User "+other.slice(0,8);
-
-   const preview=document.createElement("p");
-   preview.textContent=data.lastMessage||"Start chatting";
-
-   detail.append(name,preview);
-   div.append(avatar,detail);
-   div.addEventListener("click",()=>openChat(other));
-   list.appendChild(div);
-  });
- },error=>alert("Chat list error: "+error.message));
-}
-
-// NEW CHAT USING USER UID
-$("new-chat").addEventListener("click",async()=>{
- const otherId=prompt("Enter the other user's Firebase User ID:");
- if(!otherId)return;
-
- try{
-  if(otherId.trim()===currentUser.uid){
-   alert("You cannot chat with yourself.");return;
-  }
-  await openChat(otherId.trim());
- }catch(error){alert("Could not open chat: "+error.message);}
-});
-
-async function openChat(otherId){
- currentOtherId=otherId;
- currentChatId=await createChat(otherId);
-
- $("chat-person").textContent="User "+otherId.slice(0,10);
- $("chat-window").classList.remove("hidden");
-
- stopMessages?.();
-
- stopMessages=listenMessages(currentChatId,async messages=>{
-  const box=$("messages");
-  box.innerHTML="";
-
-  messages.forEach(message=>{
-   const bubble=document.createElement("div");
-   bubble.className="bubble"+
-    (message.senderId===currentUser.uid?" mine":"");
-
-   const text=document.createElement("div");
-   text.textContent=message.text||"";
-   bubble.appendChild(text);
-
-   const small=document.createElement("small");
-   small.textContent=message.senderId===currentUser.uid
-    ?(message.seenBy?.length>1?"Seen":"Sent")
-    :"";
-   bubble.appendChild(small);
-
-   box.appendChild(bubble);
-
-   if(message.senderId!==currentUser.uid){
-    markMessageSeen(currentChatId,message.id).catch(console.error);
-   }
-  });
-
-  box.scrollTop=box.scrollHeight;
- });
-}
-
-function closeChat(){
- stopMessages?.();stopMessages=null;
- currentChatId=null;currentOtherId=null;
- $("chat-window").classList.add("hidden");
-}
-
-$("close-chat").addEventListener("click",closeChat);
-
-// SEND REAL FIRESTORE MESSAGE
-async function sendCurrentMessage(){
- const input=$("message-input");
- const value=input.value.trim();
- if(!value||!currentChatId)return;
-
- input.disabled=true;
- try{
-  await sendMessage(currentChatId,value);
-  input.value="";
- }catch(error){
-  alert("Message error: "+error.message);
- }finally{
-  input.disabled=false;
-  input.focus();
- }
-}
-
-$("send-message").addEventListener("click",sendCurrentMessage);
-$("message-input").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendCurrentMessage();
-});
-
-// CALL UI
-function showCallScreen(type){
- $("call-screen").classList.remove("hidden");
- $("call-title").textContent=type==="video"?"Video Call":"Voice Call";
- $("remote-video").classList.toggle("hidden",type!=="video");
- $("local-video").classList.toggle("hidden",type!=="video");
- $("remote-audio").style.display=type==="video"?"none":"block";
-}
-
-function attachRemoteStream(stream,type){
- if(type==="video"){
-  $("remote-video").srcObject=stream;
-  $("remote-video").classList.remove("hidden");
- }else{
-  $("remote-audio").srcObject=stream;
-  $("remote-audio").play().catch(()=>{});
- }
-}
-
-async function makeCall(type){
- if(!currentOtherId){
-  alert("Open a chat first.");return;
- }
- try{
-  showCallScreen(type);
-  $("call-status").textContent="Calling...";
-  activeCall=await startCall({
-   calleeId:currentOtherId,
-   callType:type,
-   onRemoteStream:stream=>attachRemoteStream(stream,type),
-   onStatus:status=>{
-    $("call-status").textContent=status;
-   }
-  });
-  $("local-video").srcObject=activeCall.localStream;
- }catch(error){
-  alert("Call error: "+error.message);
-  $("call-screen").classList.add("hidden");
- }
-}
-
-$("voice-call").addEventListener("click",()=>makeCall("audio"));
-$("video-call").addEventListener("click",()=>makeCall("video"));
-
-// INCOMING CALLS
-function listenIncoming(){
- stopIncoming?.();
- stopIncoming=listenForIncomingCalls(call=>{
-  if(activeCall||incomingCall)return;
-  incomingCall=call;
-  $("incoming-type").textContent=
-   (call.callType==="video"?"Video":"Voice")+" call from "+call.callerId.slice(0,10);
-  $("incoming").classList.remove("hidden");
- });
-}
-
-$("accept-call").addEventListener("click",async()=>{
- if(!incomingCall)return;
- const call=incomingCall;
- $("incoming").classList.add("hidden");
- showCallScreen(call.callType);
- $("call-status").textContent="Connecting...";
-
- try{
-  activeCall=await answerCall({
-   callId:call.callId,
-   onRemoteStream:stream=>attachRemoteStream(stream,call.callType),
-   onStatus:status=>{$("call-status").textContent=status;}
-  });
-  $("local-video").srcObject=activeCall.localStream;
-  incomingCall=null;
- }catch(error){
-  alert("Could not answer: "+error.message);
-  $("call-screen").classList.add("hidden");
-  incomingCall=null;
- }
-});
-
-$("reject-call").addEventListener("click",async()=>{
- if(!incomingCall)return;
- try{
-  await updateDoc(doc(db,"calls",incomingCall.callId),{status:"ended"});
- }catch(error){console.error(error);}
- incomingCall=null;
- $("incoming").classList.add("hidden");
-});
-
-// END CALL
-$("end-call").addEventListener("click",async()=>{
- if(activeCall){
-  try{await endCall(activeCall);}
-  catch(error){console.error(error);}
- }
- activeCall=null;
- $("call-screen").classList.add("hidden");
- $("local-video").srcObject=null;
- $("remote-video").srcObject=null;
- $("remote-audio").srcObject=null;
-});
-
-// MUTE MICROPHONE
-let muted=false;
-$("mute-call").addEventListener("click",()=>{
- if(!activeCall)return;
- muted=!muted;
- activeCall.localStream.getAudioTracks().forEach(track=>{
-  track.enabled=!muted;
- });
- $("mute-call").textContent=muted?"🔇":"🎙️";
-});
-
-// SPEAKER BUTTON: browser audio output follows device settings
-$("speaker-call").addEventListener("click",()=>{
- alert("Use your phone's volume and audio output settings to control speaker.");
-});
-
-// TABS
-function changePage(page){
- document.querySelectorAll(".tab").forEach(tab=>{
-  tab.classList.toggle("active",tab.dataset.page===page);
- });
-
- if(page==="chats"){
-  $("page-content").innerHTML=
-   '<div class="search"><input placeholder="Search chats..." id="search"><button class="new-chat" id="new-chat">+ NEW</button></div><div id="chat-list"></div>';
-  $("new-chat").addEventListener("click",()=>{
-   const id=prompt("Enter the other user's Firebase User ID:");
-   if(id)openChat(id.trim()).catch(error=>alert(error.message));
-  });
-  loadChats();
- }else if(page==="calls"){
-  $("page-content").innerHTML=
-   '<div class="empty">📞<p>Call history</p><small>Your recent calls will appear here.</small></div>';
- }else{
-  $("page-content").innerHTML=
-   '<div class="empty">👥<p>Groups</p><small>Group messaging will be added in a later step.</small></div>';
- }
-}
 
 document.querySelectorAll(".tab").forEach(tab=>{
- tab.addEventListener("click",()=>changePage(tab.dataset.page));
+ tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  tab.classList.add("active");
+  const page=tab.dataset.page;
+  const content=$("page-content");
+  if(page==="chats"){
+   content.innerHTML='<div class="search"><input placeholder="Search chats..."></div><div style="padding:30px;text-align:center;color:#888">💬<p>Your chats will appear here.</p></div>';
+  }else if(page==="calls"){
+   content.innerHTML='<div style="padding:30px;text-align:center;color:#888">📞<p>Your call history will appear here.</p></div>';
+  }else{
+   content.innerHTML='<div style="padding:30px;text-align:center;color:#888">👥<p>Your groups will appear here.</p></div>';
+  }
+ });
 });
 
-document.querySelectorAll("[data-footer]").forEach(button=>{
- button.addEventListener("click",()=>changePage(button.dataset.footer));
+$("close-chat").addEventListener("click",()=>{
+ $("chat-window").classList.add("hidden");
 });
 
-$("settings").addEventListener("click",()=>{
- alert("AG Connect Settings\nLogged in: "+(currentUser?.phoneNumber||"User"));
+$("send-message").addEventListener("click",()=>{
+ const input=$("message-input");
+ const value=input.value.trim();
+ if(!value)return;
+ const bubble=document.createElement("div");
+ bubble.className="bubble mine";
+ bubble.textContent=value;
+ $("messages").appendChild(bubble);
+ input.value="";
+ $("messages").scrollTop=$("messages").scrollHeight;
 });
 
+$("message-input").addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("send-message").click();
+});
 </script>
 </body>
 </html>
